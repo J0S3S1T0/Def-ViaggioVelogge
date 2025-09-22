@@ -21,7 +21,7 @@ class TokenData(BaseModel):
 class UserOut(BaseModel):
     id: int
     username: str
-    email: str
+    email: EmailStr
     role_id: int
     is_active: bool
 

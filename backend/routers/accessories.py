@@ -2,12 +2,12 @@
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
-from ..database.database import get_db
-from ..schemas import accessory as accessory_schema
-from ..models import accessory as accessory_model
+from database.database import get_db
+from schemas import accessory as accessory_schema
+from models import accessory as accessory_model
 from datetime import datetime
-from ..models import user as user_model 
-from ..security.oauth2 import get_current_user, get_current_admin
+from models import user as user_model 
+from security.oauth2 import get_current_user, get_current_admin
 from typing import List
 
 router = APIRouter(prefix="/api/accessories", tags=["accessories"])

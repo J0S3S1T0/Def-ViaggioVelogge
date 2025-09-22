@@ -86,7 +86,7 @@ const Login = () => {
             </Link>
           </p>
           <p className="mt-2">
-            <a href="#" className="text-primary hover:text-primary/80 font-medium">
+            <a href="/forgot-password" className="text-primary hover:text-primary/80 font-medium">
               ¿Olvidaste tu contraseña?
             </a>
           </p>

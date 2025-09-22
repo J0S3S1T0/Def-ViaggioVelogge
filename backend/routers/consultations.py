@@ -2,11 +2,11 @@
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
-from ..database.database import get_db
-from ..schemas import consultation as consultation_schema
-from ..models import consultation as consultation_model
-from ..security.oauth2 import get_current_user, get_current_advisor
-from ..models import user as user_model 
+from database.database import get_db
+from schemas import consultation as consultation_schema
+from models import consultation as consultation_model
+from security.oauth2 import get_current_user, get_current_advisor
+from models import user as user_model 
 from typing import List
 from datetime import datetime
 

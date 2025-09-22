@@ -20,6 +20,9 @@ import AdvisorPanel from './pages/AdvisorPanel';
 import NotFound from './pages/NotFound';
 import { AuthProvider } from './context/AuthContext';
 import { CartProvider } from './context/CartContext';
+import ForgotPassword from './pages/ForgotPassword';
+import ResetPassword from './pages/ResetPassword';
+
 
 function App() {
   return (
@@ -45,6 +48,8 @@ function App() {
                 <Route path="/admin" element={<AdminDashboard />} />
                 <Route path="/advisor" element={<AdvisorPanel />} />
                 <Route path="*" element={<NotFound />} />
+                <Route path="/forgot-password" element={<ForgotPassword />} />
+                <Route path="/reset-password" element={<ResetPassword />} />
               </Routes>
             </main>
             <Footer />

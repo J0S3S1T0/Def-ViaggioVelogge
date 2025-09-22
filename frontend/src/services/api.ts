@@ -2,18 +2,18 @@
 
 import axios from 'axios';
 
-// ✅ CREA Y EXPORTA LA INSTANCIA COMO "api"
 export const api = axios.create({
-  baseURL: 'http://localhost:8000/api', // Asegúrate de que sea la URL correcta
-  withCredentials: true, // Si usas cookies/sesiones
+  baseURL: 'http://localhost:8000/api', // ← ¡Con /api/
+  withCredentials: true,
 });
 
-// Opcional: Agregar interceptor si necesitas manejar tokens
- api.interceptors.request.use((config) => {   const token = localStorage.getItem('token');
+// Interceptor para agregar token
+api.interceptors.request.use((config) => {
+  const token = localStorage.getItem('token');
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
   }
-   return config;
+  return config;
 });
 
 export default api;

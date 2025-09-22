@@ -2,7 +2,7 @@
 
 from sqlalchemy import Column, Integer, String, Text, Boolean, DateTime, ForeignKey
 from sqlalchemy.sql import func
-from ..database.database import Base
+from database.database import Base
 
 class UserCarGallery(Base):
     __tablename__ = "user_car_gallery"
@@ -13,9 +13,9 @@ class UserCarGallery(Base):
     description = Column(Text, nullable=True)
     image_url = Column(Text, nullable=False)
     likes = Column(Integer, default=0)
-    created_at = Column(DateTime(timezone=True), server_default=func.now())
-    updated_at = Column(DateTime(timezone=True), onupdate=func.now(), server_default=func.now())
-    deleted_at = Column(DateTime(timezone=True), nullable=True)
+    created_at = Column(DateTime, server_default=func.now())
+    updated_at = Column(DateTime, onupdate=func.now(), server_default=func.now())
+    deleted_at = Column(DateTime, nullable=True)
     is_vehicle = Column(Boolean, default=False)
     brand = Column(String(100), nullable=True)
     model = Column(String(100), nullable=True)

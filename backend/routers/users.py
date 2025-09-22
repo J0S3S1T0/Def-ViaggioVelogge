@@ -1,17 +1,18 @@
-# backend/routers/users.py
-
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 from datetime import datetime
-from ..database.database import get_db
-from ..schemas import user as user_schema
-from ..models import user as user_model
-from ..security.oauth2 import get_current_user, get_current_admin
+from database.database import get_db
+from schemas import user as user_schema
+from models import user as user_model
+from security.oauth2 import get_current_user, get_current_admin
 
-router = APIRouter(prefix="/api/users", tags=["users"])  # ✅ ¡IMPORTANTE: prefijo /api/
+# 👇 ya no ponemos prefijo aquí, porque lo agregamos en main.py
+router = APIRouter(tags=["users"])
 
 @router.get("/me", response_model=user_schema.UserOut)
-def get_current_user_profile(current_user: user_model.User = Depends(get_current_user)):
+def get_current_user_profile(
+    current_user: user_model.User = Depends(get_current_user)
+):
     return current_user
 
 @router.put("/me", response_model=user_schema.UserOut)
@@ -22,7 +23,7 @@ def update_user_profile(
 ):
     for key, value in user_update.dict(exclude_unset=True).items():
         setattr(current_user, key, value)
-    current_user.updated_at = datetime.utcnow()  # ✅ Actualiza la fecha de actualización
+    current_user.updated_at = datetime.utcnow()
     db.commit()
     db.refresh(current_user)
     return current_user

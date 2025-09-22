@@ -2,11 +2,11 @@
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
-from ..database.database import get_db
-from ..schemas import user_car_gallery as gallery_schema
-from ..models import user as user_model
-from ..models import user_car_gallery as gallery_model  # ✅ ¡AHORA SÍ EXISTE!
-from ..security.oauth2 import get_current_user
+from database.database import get_db
+from schemas import user_car_gallery as gallery_schema
+from models import user as user_model
+from models import user_car_gallery as gallery_model  # ✅ ¡AHORA SÍ EXISTE!
+from security.oauth2 import get_current_user
 from typing import List
 from datetime import datetime
 

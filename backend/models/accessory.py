@@ -1,6 +1,6 @@
 from sqlalchemy import Column, Integer, String, Text, Boolean, DateTime, Numeric, ForeignKey
 from sqlalchemy.sql import func
-from ..database.database import Base
+from database.database import Base
 
 class Accessory(Base):
     __tablename__ = "accessories"
@@ -13,7 +13,7 @@ class Accessory(Base):
     category = Column(String(100), nullable=True)
     stock = Column(Integer, default=0)
     created_by = Column(Integer, ForeignKey("users.id"), nullable=True)
-    created_at = Column(DateTime(timezone=True), server_default=func.now())
-    updated_at = Column(DateTime(timezone=True), onupdate=func.now(), server_default=func.now())
+    created_at = Column(DateTime, server_default=func.now())
+    updated_at = Column(DateTime, onupdate=func.now(), server_default=func.now())
+    deleted_at = Column(DateTime, nullable=True)
     is_published = Column(Boolean, default=True)
-    deleted_at = Column(DateTime(timezone=True), nullable=True)

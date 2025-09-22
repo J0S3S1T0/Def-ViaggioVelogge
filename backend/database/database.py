@@ -4,6 +4,10 @@ from sqlalchemy.orm import sessionmaker
 import os
 from dotenv import load_dotenv
 
+# 🔥 AGREGA ESTO:
+import pymysql
+pymysql.install_as_MySQLdb()
+
 load_dotenv()
 
 DATABASE_URL = os.getenv("DATABASE_URL")

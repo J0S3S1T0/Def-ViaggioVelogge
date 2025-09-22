@@ -1,20 +1,44 @@
-# backend/main.py
-
 import os
 from dotenv import load_dotenv
 
 load_dotenv()
 
 from fastapi import FastAPI
+from fastapi.security import OAuth2PasswordBearer
 from fastapi.middleware.cors import CORSMiddleware
-from backend.routers import auth, users, cars, accessories, consultations, user_car_gallery
-from backend.database.database import Base, engine
-from backend.models import role, user, car, accessory, consultation, user_car_gallery
+from fastapi.openapi.utils import get_openapi
 
-Base.metadata.create_all(bind=engine)
+# importa tus routers
+from routers import auth, users, cars, accessories, consultations, user_car_gallery
+from database.database import Base, engine
+from models import role, user, car, accessory, consultation, cart_item
 
+# ✅ PRIMERO: Crea la app
 app = FastAPI(title="Portfolio de Autos - ADSO", version="1.0.0")
 
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/auth/login")
+
+# ✅ LUEGO: Configura OpenAPI para que el tokenUrl quede bien
+def custom_openapi():
+    if app.openapi_schema:
+        return app.openapi_schema
+    openapi_schema = get_openapi(
+        title=app.title,
+        version=app.version,
+        routes=app.routes,
+    )
+    if (
+        "components" in openapi_schema
+        and "securitySchemes" in openapi_schema["components"]
+        and "OAuth2PasswordBearer" in openapi_schema["components"]["securitySchemes"]
+    ):
+        openapi_schema["components"]["securitySchemes"]["OAuth2PasswordBearer"]["flows"]["password"]["tokenUrl"] = "/api/auth/login"
+    app.openapi_schema = openapi_schema
+    return openapi_schema
+
+app.openapi = custom_openapi
+
+# ✅ LUEGO: Configura CORS
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:5173"],
@@ -23,7 +47,8 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# ✅ ¡IMPORTANTE! TODOS LOS ROUTERS CON /api/ COMO PREFIJO
+# ✅ LUEGO: Incluye los routers
+# 🔹 El prefijo solo lo ponemos aquí, no dentro de cada router
 app.include_router(auth.router, prefix="/api/auth", tags=["auth"])
 app.include_router(users.router, prefix="/api/users", tags=["users"])
 app.include_router(cars.router, prefix="/api/cars", tags=["cars"])
